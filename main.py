@@ -83,6 +83,15 @@ def check(text: str) -> None:
         raise ValueError("entry beats must land in joke order")
     if not text.endswith(beats[-1]):
         raise ValueError("entry must close on the victory screen")
+    # Fake helpfulness, not a shout: the imperative ("ball it up",
+    # "call the drawer...") addresses the reader in second person
+    # without naming them, and a loading tip never exclaims.
+    if "!" in text or "?" in text:
+        raise ValueError("tip must stay deadpan: no ! or ?")
+    for imperative in ("ball it up", "call the drawer"):
+        if imperative not in text:
+            raise ValueError(f"tip lost its imperative: {imperative!r}")
+
     # No generic tired/busy material the brief warns against.
     lowered = text.lower()
     for stock in ("tired", "busy", "adulting", "coffee first"):
